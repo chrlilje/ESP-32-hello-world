@@ -1,19 +1,28 @@
 # ESP32 Bluetooth Reliability Test Workspace
 
-This project is organized as a small lab for Bluetooth reliability experiments.
+This project is organized as a small lab for communication reliability experiments.
 
 ## Folder setup
 
 - `experiment-code/`  
   Holds older and side experiments (Wi-Fi tests, earlier sketches, scratch tests).
 
-- `bt-echo/`  
-  Holds the current Bluetooth echo sketch (server role).  
-  Echo is intentionally "dumb": it sends back exactly what it receives.
+- `echo/`  
+  Holds echo-role sketches.  
+  Includes both Bluetooth and HC-12 versions.
 
-- `bt-talk/`  
-  Holds the current Bluetooth talk test sketch (client role).  
-  This sketch sends test strings, waits for echo replies, times round-trip, and prints summary stats.
+- `talk/`  
+  Holds talk-role sketches.  
+  Includes both Bluetooth and HC-12 versions.
+
+Current role files:
+- `talk/main-bt-client.cpp` and `echo/main-bt-echo.cpp` for Bluetooth tests.
+- `talk/main-433-client.cpp` and `echo/main-433-echo.cpp` for HC-12 433 MHz tests.
+
+HC-12 notes:
+- HC-12 versions use `SoftwareSerial` via `EspSoftwareSerial`.
+- RX pin, TX pin, and baud are in one config block near the top of each HC-12 file.
+- HC-12 code is written with a small transport abstraction so transport can be swapped later with minimal app logic changes.
 
 - `src/`  
   Build/upload staging area used by PlatformIO.  
@@ -21,8 +30,8 @@ This project is organized as a small lab for Bluetooth reliability experiments.
 
 ## Test flow
 
-1. Put the echo sketch on one ESP32 board (server).
-2. Put the talk sketch on another ESP32 board (client).
+1. Put the selected echo sketch on one ESP32 board (echo role).
+2. Put the matching talk sketch on another ESP32 board (talk role).
 3. Run the client and read summary output in serial monitor.
 4. Change distance and environment, then compare stats.
 
